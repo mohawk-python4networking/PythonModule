@@ -1,8 +1,10 @@
 import hashlib
 import argparse
-hash_type = hashlib.sha256()
-buffer_size = 65536
+hash_type = hashlib.sha256() #Hash type used
+buffer_size = 65536  #Chunk size for hash creation
 
+# This function takes a file path from the user and creates a hash and returns it.
+# It breaks the file into chunk so large files can be hashed without large memory usage
 def hash_file(file_path):
     with open(file_path, 'rb') as file:
         while True:
@@ -12,28 +14,23 @@ def hash_file(file_path):
             hash_type.update(file_chunk)
     return hash_type.hexdigest()
 
-
+#This function writes the hashes to a file. No return from this function
 def write2file(hash):
     exists = compare_hash(hash)
     if not exists:
         with open('hashes.txt', "a") as file:
             file.write(hash+"\n")
 
-
+#This function reads saved hashes line by line and then compares them.
+#Returns True on match False on no match
 def compare_hash(hash):
     with open('hashes.txt', 'r') as file:
         for line in file:
-            if line == (hash+"\n"):
+            if line == (hash+"\n"): # \n is added to ensure proper match with newlines
                 return True
     return False
 
-
-
-
-
-
-
-
+#Command line arguments
 parser=argparse.ArgumentParser(
 description="File hash arguments"
 )
@@ -57,10 +54,18 @@ nargs='?',
 help="Compare hash against hashes stored in file",
 default="N",
 dest='compare')
+#Parse command line arguments
 MyArgs=parser.parse_args()
+#Calll hash_file function to get file hash based on passed path.
+#Sits inside try/except to prevent code crash on bad file path
+try:
+    file_hash=hash_file(MyArgs.path)
+except:
+    print ("File path was not valid! Please enter a valid path")
+    exit()
 
-file_hash=hash_file(MyArgs.path)
-
+#Checks if users wants to compare hashes against file. If Y (yes) calls compare_hash function
+#Outputs statement to let user know if there was a match or not
 if MyArgs.compare == "Y":
     compare_result = compare_hash(file_hash)
     if compare_result:
@@ -68,6 +73,7 @@ if MyArgs.compare == "Y":
     else:
         print("Your file hash did not match a hash in the file")
 
+#Following two if statements handle if user wanted hash output to console/file/both
 if MyArgs.output == "console" or MyArgs.output == "both":
     print(file_hash)
 if MyArgs.output == 'file' or MyArgs.output == "both":
