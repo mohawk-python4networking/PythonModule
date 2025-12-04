@@ -41,7 +41,6 @@ if MyArgs.output == "console" or MyArgs.output == "both":
 if MyArgs.output == 'file' or MyArgs.output == "both":
     write2file(file_hash)
 def hash_file(file_path):
-
     with open(file_path, 'rb') as file:
         while True:
             file_chunk = file.read(buffer_size)
