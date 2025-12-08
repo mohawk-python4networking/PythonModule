@@ -14,7 +14,7 @@ Simply run main.py and then follow the command line arguments below
 | `-alg`       | No       | Any supported algorithm from `hashlib.algorithms_available` | Select hashing algorithm (default: `sha256`) |
 
 
-If an invalid file path is used you will be notified
+If an invalid file path is used you will be notified. argsparse choice based inputs prevents other invalid options being set
 
 
 ## Example
