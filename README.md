@@ -1,0 +1,25 @@
+Project Overview
+
+This is a command line based file hashing utility. It calculates SHA-256 file hashes using the hashlib library. Users to can use to output file hashes and/or store file hashes. Hashes files can also be compared against previously stored hashes. This project used chunked reading of files to ensure larger files are handled correctly.
+
+Installation/Usage
+
+Simply download main.py This file can then be ran from the command line. If a hashes.txt file doesn't exist the code will create one for you in the codes running directory.
+Simply run main.py and then follow the command line arguments below
+| Argument     | Required | Options                   | Description                            |
+| ------------ | -------- | ------------------------- | -------------------------------------- |
+| `-file_path` | Yes      | Any valid file path       | File to calculate hash for             |
+| `-output`    | Yes      | `console`, `file`, `both` | Where to output the hash               |
+| `-compare`   | No       | `Y`, `N` (default: `N`)   | Compare the hash against stored hashes |
+
+If an invalid file path is used you will be notified
+
+
+Example
+python main.py -file_path example.txt -output console
+
+
+Reflection
+
+I wouldn't say I found this project particularly challenging but I did find it rewarding. I personally think its always rewarding to set a goal and achieve it through code. I also think it was an excellent way to wrap up the course. It wrapped up all the lessons we learned (maybe excluding the last section of the course that was more theory than practical) and applied
+them into one single project.
