@@ -6,12 +6,12 @@ This is a command line based file hashing utility. It calculates file hashes usi
 
 Simply download main.py This file can then be ran from the command line. If a hashes.txt file doesn't exist the code will create one for you in the codes running directory.
 Simply run main.py and then follow the command line arguments below
-| Argument     | Required | Options                                                     | Description                                  |
-| ------------ | -------- | ----------------------------------------------------------- | -------------------------------------------- |
-| `-file_path` | Yes      | Any valid file path                                         | File to calculate hash for                   |
-| `-output`    | Yes      | `console`, `file`, `both`                                   | Where to output the hash                     |
-| `-compare`   | No       | `Y`, `N` (default: `N`)                                     | Compare the hash against stored hashes       |
-| `-alg`       | No       | Any supported algorithm from `hashlib.algorithms_available` | Select hashing algorithm (default: `sha256`) |
+| Argument      | Required | Options                                                     | Description                                  |
+| ------------- | -------- | ----------------------------------------------------------- | -------------------------------------------- |
+| `-file_path`  | Yes      | Any valid file path                                         | File to calculate hash for                   |
+| `-output`     | Yes      | `console`, `file`, `both`                                   | Where to output the hash                     |
+| `-compare`    | No       | `Y`, `N` (default: `N`)                                     | Compare the hash against stored hashes       |
+| `-alg`        | No       | Any supported algorithm from `hashlib.algorithms_available` | Select hashing algorithm (default: `sha256`) |
 
 
 If an invalid file path is used you will be notified. argsparse choice based inputs prevents other invalid options being set
