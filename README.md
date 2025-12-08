@@ -1,4 +1,4 @@
-##P roject Overview
+## Project Overview
 
 This is a command line based file hashing utility. It calculates file hashes using the hashlib library. File hashing type is user choice with SHA-256 as default Users to can use to output file hashes and/or store file hashes. Hashes files can also be compared against previously stored hashes. This project used chunked reading of files to ensure larger files are handled correctly.
 
