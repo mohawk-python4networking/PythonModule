@@ -1,17 +1,22 @@
 import hashlib
 import argparse
-hash_type = hashlib.sha256() #Hash type used
+
 buffer_size = 65536  #Chunk size for hash creation
 
 # This function takes a file path from the user and creates a hash and returns it.
 # It breaks the file into chunk so large files can be hashed without large memory usage
-def hash_file(file_path):
-    with open(file_path, 'rb') as file:
-        while True:
-            file_chunk = file.read(buffer_size)
-            if not file_chunk:
-                break
-            hash_type.update(file_chunk)
+def hash_file(file_path,algorithm):
+    hash_type = hashlib.new(algorithm) #Set user defined hash type
+    try:
+        with open(file_path, 'rb') as file:
+            while True:
+                file_chunk = file.read(buffer_size)
+                if not file_chunk:
+                    break
+                hash_type.update(file_chunk)
+    except Exception as error_val:
+        print("Invalid or no file path provided!")
+        exit()
     return hash_type.hexdigest()
 
 #This function writes the hashes to a file. No return from this function
@@ -21,6 +26,8 @@ def write2file(hash):
         with open('hashes.txt', "a") as file:
             file.write(hash+"\n")
 
+    file.close()
+
 #This function reads saved hashes line by line and then compares them.
 #Returns True on match False on no match
 def compare_hash(hash):
@@ -28,41 +35,55 @@ def compare_hash(hash):
         for line in file:
             if line == (hash+"\n"): # \n is added to ensure proper match with newlines
                 return True
+    file.close()
     return False
 
 #Command line arguments
-parser=argparse.ArgumentParser(
-description="File hash arguments"
-)
-parser.add_argument('-file_path',
-type=str,
-nargs='?',
-help="File path of file to be hashed",
-required=True,
-dest='path')
+def cmd_arguments():
+    hash_types=list(hashlib.algorithms_available)
 
-parser.add_argument('-output',
-choices=['console','file','both'],
-nargs='?',
-help="Where to output the file hash",
-required=True,
-dest='output')
+    parser=argparse.ArgumentParser(
+    description="File hash arguments"
+    )
+    parser.add_argument('-file_path',
+    type=str,
+    nargs='?',
+    help="File path of file to be hashed",
+    required=True,
+    dest='path')
 
-parser.add_argument('-compare',
-choices=['Y','N'],
-nargs='?',
-help="Compare hash against hashes stored in file",
-default="N",
-dest='compare')
-#Parse command line arguments
-MyArgs=parser.parse_args()
+    parser.add_argument('-output',
+    choices=['console','file','both'],
+    nargs='?',
+    help="Where to output the file hash",
+    required=True,
+    dest='output')
+
+    parser.add_argument('-compare',
+    choices=['Y','N'],
+    nargs='?',
+    help="Compare hash against hashes stored in file",
+    default="N",
+    dest='compare')
+
+    parser.add_argument('-alg',
+    choices=hash_types,
+    nargs='?',
+    help="Compare hash against hashes stored in file",
+    default="sha256",
+    dest='algorithm')
+
+    #Parse command line arguments
+    return parser.parse_args()
+
+
 #Calll hash_file function to get file hash based on passed path.
 #Sits inside try/except to prevent code crash on bad file path
-try:
-    file_hash=hash_file(MyArgs.path)
-except:
-    print ("File path was not valid! Please enter a valid path")
-    exit()
+MyArgs = cmd_arguments()
+
+
+file_hash=hash_file(MyArgs.path,MyArgs.algorithm)
+
 
 #Checks if users wants to compare hashes against file. If Y (yes) calls compare_hash function
 #Outputs statement to let user know if there was a match or not
