@@ -3,6 +3,15 @@ import argparse
 
 buffer_size = 65536  #Chunk size for hash creation
 
+
+#This function creates hashes.txt if it doesnt exist otherwise does nothing
+def create_file():
+    try:
+        with open("hashes.txt","x"):
+            return
+    except:
+        return
+
 # This function takes a file path from the user and creates a hash and returns it.
 # It breaks the file into chunk so large files can be hashed without large memory usage
 def hash_file(file_path,algorithm):
@@ -25,8 +34,8 @@ def write2file(hash):
     if not exists:
         with open('hashes.txt', "a") as file:
             file.write(hash+"\n")
-
-    file.close()
+        file.close()
+        return
 
 #This function reads saved hashes line by line and then compares them.
 #Returns True on match False on no match
@@ -83,7 +92,7 @@ MyArgs = cmd_arguments()
 
 
 file_hash=hash_file(MyArgs.path,MyArgs.algorithm)
-
+create_file()
 
 #Checks if users wants to compare hashes against file. If Y (yes) calls compare_hash function
 #Outputs statement to let user know if there was a match or not
