@@ -23,5 +23,5 @@ python main.py -file_path example.txt -output console
 
 ## Reflection
 
-I wouldn't say I found this project particularly challenging but I did find it rewarding. I personally think its always rewarding to set a goal and achieve it through code. I also think it was an excellent way to wrap up the course. It wrapped up all the lessons we learned (maybe excluding the last section of the course that was more theory than practical) and applied
+I wouldn't say I found this project particularly challenging due to my extensive experience with python. However I did find this project rewarding. I personally think its always rewarding to set a goal and achieve it through code. I also think it was an excellent way to wrap up the course. It wrapped up all the lessons we learned (maybe excluding the last section of the course that was more theory than practical) and applied
 them into one single project.
