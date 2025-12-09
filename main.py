@@ -1,7 +1,7 @@
 import hashlib
 import argparse
 
-buffer_size = 65536  #Chunk size for hash creation
+buffer_size = 65536  #Chunk size for hash creation. Prevents issues with large files
 
 
 #This function creates hashes.txt if it doesnt exist otherwise does nothing
@@ -23,7 +23,7 @@ def hash_file(file_path,algorithm):
                 if not file_chunk:
                     break
                 hash_type.update(file_chunk)
-    except Exception as error_val:
+    except:
         print("Invalid or no file path provided!")
         exit()
     return hash_type.hexdigest()
